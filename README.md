@@ -39,6 +39,8 @@ Temporary install (any Firefox-based browser, removed on restart): `about:debugg
 
 Chromium browsers open Pluck in their side panel (Chrome/Edge/Brave 116+). Browsers without the side-panel API open it as a floating window instead.
 
+> Tested on Zen and Chromium. Opera, Vivaldi and Arc are Chromium-based and should work the same way, but haven't been tested yet. Reports are welcome.
+
 **Safari** isn't packaged. Converting it requires Xcode on a Mac (`xcrun safari-web-extension-converter dist/chromium`).
 
 ## Use
