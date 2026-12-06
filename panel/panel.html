@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pluck</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hero">
+      <div class="hero-art" id="hero-art">
+        <div class="aurora"></div>
+        <div class="grain"></div>
+        <div class="tiles">
+          <div class="tile" id="site-tile"><img id="favicon" alt="" referrerpolicy="no-referrer"><span id="favicon-fallback"></span></div>
+          <div class="link-dots"><i></i><i></i><i></i></div>
+          <div class="tile brand">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <rect x="3" y="3" width="5" height="5" rx="1.4" fill="#fff"/>
+              <rect x="9.5" y="3" width="5" height="5" rx="1.4" fill="#fff" opacity=".55"/>
+              <rect x="16" y="3" width="5" height="5" rx="1.4" fill="#fff"/>
+              <rect x="3" y="9.5" width="5" height="5" rx="1.4" fill="#fff" opacity=".55"/>
+              <rect x="10.5" y="8" width="5" height="5" rx="1.4" fill="#fff" class="pluck-pixel"/>
+              <rect x="16" y="9.5" width="5" height="5" rx="1.4" fill="#fff" opacity=".55"/>
+              <rect x="3" y="16" width="5" height="5" rx="1.4" fill="#fff"/>
+              <rect x="9.5" y="16" width="5" height="5" rx="1.4" fill="#fff" opacity=".55"/>
+              <rect x="16" y="16" width="5" height="5" rx="1.4" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <button class="glass-btn" id="btn-popout" data-tip="Pop out into a window" aria-label="Pop out"></button>
+          <button class="glass-btn" id="btn-rescan" data-tip="Rescan page" aria-label="Rescan"></button>
+        </div>
+      </div>
+      <div class="hero-body">
+        <h1 id="site-title">Pluck</h1>
+        <p id="site-host">Design assets from any page</p>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" hidden>
+      <div class="seg" role="tablist">
+        <button role="tab" data-view="colors">Colors <span class="n" id="n-colors"></span></button>
+        <button role="tab" data-view="type">Type <span class="n" id="n-type"></span></button>
+        <button role="tab" data-view="assets">Assets <span class="n" id="n-assets"></span></button>
+        <button role="tab" data-view="motion">Motion <span class="n" id="n-motion"></span></button>
+        <span class="seg-thumb" id="seg-thumb"></span>
+      </div>
+    </nav>
+
+    <main id="main"></main>
+
+    <div class="selbar" id="selbar" hidden>
+      <span id="sel-count">0 selected</span>
+      <button class="pill sm ghost" data-action="sel-clear">Clear</button>
+      <button class="pill sm light" data-action="sel-download">Download</button>
+    </div>
+
+    <footer class="dock" id="dock" hidden>
+      <button class="pill light wide" id="btn-export">
+        <span class="pill-icon" id="export-icon"></span>
+        <span id="export-label">Export kit</span>
+      </button>
+    </footer>
+  </div>
+  <div class="tip" id="tip" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
