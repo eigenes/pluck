@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Halcyon — Sample studio site for Pluck</title>
+  <meta name="description" content="A fictional studio landing page used to preview the Pluck panel.">
+  <meta name="theme-color" content="#14112b">
+  <link rel="icon" href="../icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --ink: #14112b;
+      --paper: #f6f3ee;
+      --violet: #6c4cf5;
+      --coral: #ff6b5b;
+      --mint: #3ddc97;
+      --sun: #ffc94d;
+      --muted: rgb(20 17 43 / 0.6);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast: 180ms;
+      --dur-slow: 650ms;
+      --font-display: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Space Grotesk", system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 24px; padding: 20px 48px; border-bottom: 1px solid rgb(20 17 43 / 0.1); }
+    .logo .mark { fill: var(--violet); }
+    .logo .dot { fill: var(--coral); }
+    nav a { color: var(--muted); text-decoration: none; margin-right: 18px; transition: color var(--dur-fast) ease-out; }
+    nav a:hover { color: var(--ink); }
+    .btn { margin-left: auto; background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 12px 22px; font: 500 15px "Space Grotesk"; transition: transform 300ms var(--ease-spring), box-shadow 300ms ease; box-shadow: 0 6px 20px rgb(108 76 245 / 0.35); }
+    .hero { padding: 80px 48px 60px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+    h1 { font: 400 88px/0.95 var(--font-display); letter-spacing: -0.02em; margin: 0 0 20px; }
+    h1 em { color: var(--violet); }
+    .lead { font-size: 20px; color: var(--muted); max-width: 30ch; }
+    .art { aspect-ratio: 1; border-radius: 40px; background: linear-gradient(135deg, #6c4cf5 0%, #ff6b5b 55%, #ffc94d 100%); position: relative; overflow: hidden; animation: float 6s var(--ease-out-expo) infinite alternate; }
+    .art::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0) 60%); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 48px 60px; }
+    .card { background: #fff; border-radius: 24px; padding: 28px; border: 1px solid #e7e2da; transition: transform var(--dur-slow) var(--ease-out-expo), box-shadow var(--dur-slow) var(--ease-out-expo); }
+    .card:hover { transform: translateY(-6px); }
+    .card h3 { font: 400 32px/1.1 var(--font-display); margin: 14px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .icon { width: 44px; height: 44px; }
+    .icon .bg { fill: var(--mint); }
+    .icon .fg { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+    .card:nth-child(2) .icon .bg { fill: var(--sun); }
+    .card:nth-child(3) .icon .bg { fill: var(--coral); }
+    .band { margin: 0 48px 60px; border-radius: 32px; padding: 48px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #2b1f7a 0%, #14112b 60%); display: flex; gap: 32px; align-items: center; }
+    .band h2 { font: italic 400 54px/1 var(--font-display); margin: 0; flex: 1; }
+    .pill { border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 10px 18px; animation: pulse 2.4s ease-in-out infinite; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 48px 80px; }
+    .gallery img { width: 100%; border-radius: 18px; display: block; }
+    .tex { height: 180px; border-radius: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='6' fill='%236c4cf5'/%3E%3C/svg%3E"); background-color: #ece7ff; }
+    code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; background: #ece7ff; padding: 2px 6px; border-radius: 6px; }
+    footer { padding: 32px 48px; border-top: 1px solid #e7e2da; color: var(--muted); font-size: 14px; }
+    @keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-14px) rotate(3deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="logo" width="120" height="32" viewBox="0 0 120 32" aria-label="Halcyon">
+      <rect class="mark" x="0" y="4" width="24" height="24" rx="7"/>
+      <circle class="dot" cx="18" cy="10" r="4"/>
+      <text x="32" y="23" font-size="19" font-weight="700" fill="#14112b">halcyon</text>
+    </svg>
+    <nav><a href="#">Work</a><a href="#">Studio</a><a href="#">Journal</a></nav>
+    <button class="btn">Start a project</button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Motion that feels <em>alive</em>.</h1>
+      <p class="lead">A fictional studio page that exists only to show what Pluck can extract: fonts, colors, gradients, SVGs and easing curves.</p>
+    </div>
+    <div class="art"></div>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <svg class="icon" viewBox="0 0 44 44"><rect class="bg" width="44" height="44" rx="14"/><path class="fg" d="M14 23l6 6 11-13"/></svg>
+      <h3>Brand systems</h3><p>Identity, type and color that scale from favicon to billboard.</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 44 44"><rect class="bg" width="44" height="44" rx="14"/><path class="fg" d="M13 22h18M22 13v18"/></svg>
+      <h3>Motion design</h3><p>Curves tuned by hand: <code>cubic-bezier(0.16, 1, 0.3, 1)</code>.</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 44 44"><rect class="bg" width="44" height="44" rx="14"/><circle class="fg" cx="22" cy="22" r="8"/></svg>
+      <h3>Interfaces</h3><p>Product UI with crisp details and calm transitions.</p>
+    </article>
+  </section>
+
+  <section class="band">
+    <h2>Let's make something move.</h2>
+    <span class="pill">Booking spring 2027</span>
+  </section>
+
+  <section class="gallery">
+    <img src="../icons/icon.svg" alt="Pluck icon">
+    <div class="tex"></div>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%233ddc97'/%3E%3Cstop offset='1' stop-color='%236c4cf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='140' fill='url(%23a)'/%3E%3Ccircle cx='150' cy='40' r='22' fill='%23ffc94d'/%3E%3C/svg%3E" alt="Abstract gradient">
+    <div class="tex" style="background-color:#ffe6e2"></div>
+  </section>
+
+  <footer>Halcyon is not a real company. © 2026 sample content for Pluck.</footer>
+</body>
+</html>
