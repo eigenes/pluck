@@ -26,7 +26,7 @@ jobs:
         run: npm run build
       - name: Lint Firefox build (web-ext)
         run: npx --yes web-ext@8 lint --source-dir dist/firefox --self-hosted
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: pluck-packages
           path: |
