@@ -142,7 +142,11 @@ async function init() {
   $('#btn-export').addEventListener('click', exportKit);
   $('#tabs').addEventListener('click', (e) => {
     const b = e.target.closest('[data-view]');
-    if (b) { state.view = b.dataset.view; renderResults(); main.scrollIntoView?.({ block: 'nearest' }); }
+    if (!b) return;
+    state.view = b.dataset.view;
+    renderResults();
+    // a new view always starts at the top of the panel
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
   main.addEventListener('click', onAction);
   $('#selbar').addEventListener('click', onAction);
