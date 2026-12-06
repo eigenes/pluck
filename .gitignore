@@ -1,0 +1,19 @@
+# build output
+web-ext-artifacts/
+*.xpi
+*.zip
+node_modules/
+
+# local scans of real websites (third-party content — never commit)
+dev/local-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env*
+
+# build output
+dist/
