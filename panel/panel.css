@@ -450,6 +450,50 @@ details.kf pre {
 }
 .tip.show { opacity: 1; transform: none; }
 
+/* ---------- narrow side panels ----------
+   Sidebars often open at ~200px. Nothing may be wider than the panel: every grid track and
+   flex item is allowed to shrink, and long values truncate instead of pushing the layout. */
+html { overflow-x: hidden; }
+.app { width: 100%; }
+.app > *, main > *, .card, .hero { min-width: 0; max-width: 100%; }
+.seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.card-head { flex-wrap: wrap; row-gap: 8px; }
+.card-head h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swatches { grid-template-columns: repeat(auto-fill, minmax(min(86px, 100%), 1fr)); }
+.gradients { grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(124px, 100%), 1fr)); }
+.kv { grid-template-columns: 62px minmax(0, 1fr); }
+.row-item .val { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.ease-card { grid-template-columns: 84px minmax(0, 1fr); }
+.ease-info .nm { flex-wrap: wrap; }
+.asset-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.font-preview { font-size: clamp(24px, 11vw, 34px); }
+.selbar { max-width: calc(100vw - 20px); }
+
+@media (max-width: 280px) {
+  .app { padding: 8px 8px 0; gap: 8px; }
+  .card { padding: 13px; border-radius: 20px; }
+  .card.flush, .font-card { padding: 0; }
+  .hero { border-radius: 20px; }
+  .hero-art { height: 100px; }
+  .hero-body { padding: 12px 12px 14px; }
+  .hero-body h1 { font-size: 18px; }
+  .tile { width: 40px; height: 40px; border-radius: 12px; }
+  .tile img { width: 20px; height: 20px; }
+  .tile.brand svg { width: 19px; height: 19px; }
+  .seg button { font-size: 11.5px; height: 30px; }
+  .tabs { margin: 0 -8px; padding-inline: 8px; }
+  .ease-card { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; }
+  .curve { width: 60px; height: 60px; border-radius: 11px; }
+  .font-meta, .font-actions { padding-left: 13px; padding-right: 13px; }
+  .font-preview { padding: 18px 13px 12px; }
+  .kv { grid-template-columns: 52px minmax(0, 1fr); }
+  .strip { height: 64px; }
+  .dock { padding: 10px 8px; }
+  .pill.wide { height: 42px; }
+}
+
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 8px; }
 * { scrollbar-width: thin; scrollbar-color: #2a2a2e transparent; }

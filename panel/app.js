@@ -159,7 +159,11 @@ async function init() {
       main.querySelectorAll('.font-preview .txt').forEach((n) => { n.textContent = e.target.value || defaultSample(); });
     }
   });
+  // Sidebars animate open and get resized by dragging; window 'resize' is not reliable there,
+  // so re-measure the tab highlight whenever the tab bar itself changes size.
   window.addEventListener('resize', positionThumb);
+  new ResizeObserver(() => positionThumb()).observe($('.seg'));
+  document.fonts?.ready?.then(positionThumb);
 
   await refreshTarget();
   env.onTargetChange(() => refreshTarget());
@@ -524,7 +528,7 @@ function positionThumb() {
   const btns = Array.from(seg.querySelectorAll('button'));
   const idx = btns.findIndex((b) => b.dataset.view === state.view);
   const b = btns[idx];
-  if (!b) return;
+  if (!b || !seg.offsetWidth) return;
   thumb.style.width = b.offsetWidth + 'px';
   thumb.style.transform = `translateX(${b.offsetLeft - 3}px)`;
   btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
@@ -710,7 +714,7 @@ function renderAssets() {
         <button class="chip" data-action="afilter" data-f="all" aria-pressed="${state.assetFilter === 'all'}">All <span class="n">${all.length}</span></button>
         ${Object.keys(KIND_LABEL).filter((k) => counts[k]).map((k) => `<button class="chip" data-action="afilter" data-f="${k}" aria-pressed="${state.assetFilter === k}">${KIND_LABEL[k]} <span class="n">${counts[k]}</span></button>`).join('')}
       </div>
-      <div style="display:flex;gap:6px;margin-top:12px">
+      <div class="asset-actions">
         <button class="pill sm" data-action="sel-all">Select all ${list.length > 1 ? list.length : ''}</button>
         ${counts.svg ? `<button class="pill sm" data-action="dl-kind" data-kind="svg">${I.download} All SVGs</button>` : ''}
       </div>
