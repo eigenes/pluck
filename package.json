@@ -1,0 +1,19 @@
+{
+  "name": "pluck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension (Zen, Firefox, Chrome, Edge, Brave…) with a side panel that pulls fonts, colors, images, SVGs and motion curves from any website for motion graphics.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eigenes/pluck.git"
+  },
+  "scripts": {
+    "dev": "node dev/serve.js",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/build.mjs && npx --yes web-ext@8 lint --source-dir dist/firefox",
+    "start:zen": "node scripts/build.mjs && npx --yes web-ext@8 run --source-dir dist/firefox --firefox \"C:/Program Files/Zen Browser/zen.exe\"",
+    "start:firefox": "node scripts/build.mjs && npx --yes web-ext@8 run --source-dir dist/firefox"
+  }
+}
